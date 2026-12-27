@@ -342,6 +342,17 @@ VoletWistar/
 allume et éteint la porteuse en pilotant directement la broche GDO0, au rythme des
 demi-symboles Manchester.
 
+## Projets dérivés et compatibilité
+
+- **Portage ESPHome** : [jasonxcool/esphome-rollus-wistar-cover](https://github.com/jasonxcool/esphome-rollus-wistar-cover)
+  reprend ce protocole pour piloter les volets sous **ESPHome** (ESP32 + CC1101), sans MQTT
+  ni Arduino. Son auteur l'a confirmé fonctionnel sur une télécommande **Rollus PILR-4 /
+  Wistar WSRE102-N** — merci à lui pour le retour.
+- Les télécommandes de la famille **WSRE / RE** 1 canal (aussi distribuées sous les marques
+  Rollus, Fortia, Alpha Motors…) utilisent le même protocole et devraient fonctionner.
+- Le modèle multicanal **WSRE103-16C** émet un protocole **différent** (72 bits, codage PWM
+  au lieu de Manchester) : il n'est **pas** géré par ce projet. Son décodage est en cours.
+
 ## Licence
 
 [MIT](LICENSE) : libre de réutiliser, modifier et partager, en gardant la mention de
