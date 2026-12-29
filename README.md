@@ -350,8 +350,13 @@ demi-symboles Manchester.
   Wistar WSRE102-N** — merci à lui pour le retour.
 - Les télécommandes de la famille **WSRE / RE** 1 canal (aussi distribuées sous les marques
   Rollus, Fortia, Alpha Motors…) utilisent le même protocole et devraient fonctionner.
-- Le modèle multicanal **WSRE103-16C** émet un protocole **différent** (72 bits, codage PWM
-  au lieu de Manchester) : il n'est **pas** géré par ce projet. Son décodage est en cours.
+- Le modèle multicanal **WSRE103-16C** émet un protocole **différent** et n'est **pas** géré
+  par ce projet : codage **PWM** (et non Manchester), trame de **72 bits / 9 octets**, et
+  surtout un **code tournant réellement chiffré** (bloc de 32 bits, type KeeLoq), vérifié sur
+  20 appuis consécutifs. On peut le **décoder en réception**, mais **pas** fabriquer de trames
+  valides sans la clé fabricant : l'émulation d'une 2ᵉ télécommande (la méthode de ce projet)
+  **n'est donc pas possible** sur ce modèle. Merci à @samitschbernhard-afk qui a réalisé et
+  fourni de nombreuses captures de la WSRE103-16C.
 
 ## Licence
 
