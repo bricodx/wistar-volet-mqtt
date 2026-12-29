@@ -355,8 +355,8 @@ demi-symboles Manchester.
   surtout un **code tournant réellement chiffré** (bloc de 32 bits, type KeeLoq), vérifié sur
   20 appuis consécutifs. On peut le **décoder en réception**, mais **pas** fabriquer de trames
   valides sans la clé fabricant : l'émulation d'une 2ᵉ télécommande (la méthode de ce projet)
-  **n'est donc pas possible** sur ce modèle. Merci à @samitschbernhard-afk qui a réalisé et
-  fourni de nombreuses captures de la WSRE103-16C.
+  **n'est donc pas possible** sur ce modèle. Merci à [samitschbernhard-afk](https://github.com/samitschbernhard-afk)
+  qui a réalisé et fourni de nombreuses captures de la WSRE103-16C.
 
 ## Licence
 
