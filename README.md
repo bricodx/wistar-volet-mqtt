@@ -348,15 +348,24 @@ demi-symboles Manchester.
   reprend ce protocole pour piloter les volets sous **ESPHome** (ESP32 + CC1101), sans MQTT
   ni Arduino. Son auteur l'a confirmé fonctionnel sur une télécommande **Rollus PILR-4 /
   Wistar WSRE102-N** — merci à lui pour le retour.
-- Les télécommandes de la famille **WSRE / RE** 1 canal (aussi distribuées sous les marques
-  Rollus, Fortia, Alpha Motors…) utilisent le même protocole et devraient fonctionner.
-- Le modèle multicanal **WSRE103-16C** émet un protocole **différent** et n'est **pas** géré
-  par ce projet : codage **PWM** (et non Manchester), trame de **72 bits / 9 octets**, et
-  surtout un **code tournant réellement chiffré** (bloc de 32 bits, type KeeLoq), vérifié sur
-  20 appuis consécutifs. On peut le **décoder en réception**, mais **pas** fabriquer de trames
-  valides sans la clé fabricant : l'émulation d'une 2ᵉ télécommande (la méthode de ce projet)
-  **n'est donc pas possible** sur ce modèle. Merci à [samitschbernhard-afk](https://github.com/samitschbernhard-afk)
-  qui a réalisé et fourni de nombreuses captures de la WSRE103-16C.
+- Les télécommandes de la famille **WSRE / RE** 1 canal à codage **Manchester** (aussi
+  distribuées sous les marques Rollus, Fortia, Alpha Motors…) utilisent le même protocole que la
+  WSRE1101N et devraient fonctionner. ⚠️ **Le nom du modèle ne suffit pas** : une génération plus
+  ancienne de RE101 utilise un tout autre protocole (voir ci-dessous).
+- **Une deuxième famille Wistar existe, et n'est _pas_ gérée par ce projet** : codage **PWM**
+  (et non Manchester), trame de **72 bits / 9 octets**, et surtout un **code tournant réellement
+  chiffré** (bloc de 32 bits, type KeeLoq). On peut la **décoder en réception**, mais **pas**
+  fabriquer de trames valides sans la clé fabricant : l'émulation d'une 2ᵉ télécommande (la
+  méthode de ce projet) **n'est donc pas possible** sur ces modèles. Modèles confirmés dans cette
+  famille (mêmes 72 bits, même chiffrement) :
+  - le multicanal **WSRE103-16C** (aussi noté **RE103-16C** selon les marquages), vérifié sur
+    20 appuis STOP consécutifs ;
+  - plus surprenant, une **RE101** d'une génération **2015** (moteurs Master Motor) : même trame
+    72 bits chiffrée, **et non** le code fixe qu'on attendrait d'un modèle « RE » — donc **tous
+    les RE101 ne se valent pas**, la génération compte.
+
+  Merci à [samitschbernhard-afk](https://github.com/samitschbernhard-afk) et à [59nz8mb722-code](https://github.com/59nz8mb722-code)
+  qui ont réalisé et fourni de nombreuses captures de ces modèles (WSRE103-16C et RE101).
 
 ## Licence
 
