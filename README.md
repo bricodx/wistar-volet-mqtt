@@ -358,11 +358,14 @@ demi-symboles Manchester.
   fabriquer de trames valides sans la clé fabricant : l'émulation d'une 2ᵉ télécommande (la
   méthode de ce projet) **n'est donc pas possible** sur ces modèles. Modèles confirmés dans cette
   famille (mêmes 72 bits, même chiffrement) :
-  - le multicanal **WSRE103-16C** (aussi noté **RE103-16C** selon les marquages), vérifié sur
-    20 appuis STOP consécutifs ;
+  - le multicanal **WSRE103-16C** (aussi noté **RE103-16C** selon les marquages) ;
   - plus surprenant, une **RE101** d'une génération **2015** (moteurs Master Motor) : même trame
     72 bits chiffrée, **et non** le code fixe qu'on attendrait d'un modèle « RE » — donc **tous
     les RE101 ne se valent pas**, la génération compte.
+
+  Le chiffrement du code tournant a été **prouvé indépendamment sur les deux modèles** : 20 appuis
+  consécutifs du même bouton, aucun octet ne se comporte en compteur, haute entropie, aucun
+  CRC reconstituable → bloc de 32 bits chiffré, non re-jouable tel quel.
 
   Merci à [samitschbernhard-afk](https://github.com/samitschbernhard-afk) et à [59nz8mb722-code](https://github.com/59nz8mb722-code)
   qui ont réalisé et fourni de nombreuses captures de ces modèles (WSRE103-16C et RE101).
